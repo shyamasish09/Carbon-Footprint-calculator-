@@ -1,0 +1,43 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+.light-mode { background: #f8f9fa; color: #212529; }
+.dark-mode { background: #1c1c1c; color: #f8f9fa; }
+.dark-mode .card { background: #2b2b2b; color: #f8f9fa; }
+.card { border-radius: 1rem; }
+#chart, #weeklyChart { max-height: 300px; }
+
+/* Scroll Reminder */
+#scrollReminder {
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1050;
+  transition: opacity 0.3s;
+}
+#scrollReminder.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Social Media Links */
+.social-link {
+  font-size: 2rem;
+  color: white;
+  background: #2575fc;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background: orange;
+  color: #333;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}

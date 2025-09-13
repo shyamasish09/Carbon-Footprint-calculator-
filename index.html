@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon Footprint Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-primary px-3">
+    <a class="navbar-brand text-white fw-bold" href="#">🌍Carbon calculator</a>
+    <button id="modeToggle" class="btn btn-outline-light ms-auto">🌙 Dark Mode</button>
+  </nav>
+
+  <div class="container my-5">
+    <div class="row g-4">
+
+      <!-- Left: Input Form -->
+      <div class="col-lg-5">
+        <div class="card shadow-lg border-0">
+          <div class="card-body p-4">
+            <h3 class="text-primary text-center mb-4">💡 Enter Usage</h3>
+            <form id="calcForm">
+              
+              <!-- Laptop -->
+              <div class="mb-4">
+                <label class="form-label fw-bold">💻 Laptop (hrs/day)</label>
+                <div class="row align-items-center">
+                  <div class="col-8">
+                    <input type="range" id="laptopRange" class="form-range" min="0" max="12" value="0">
+                  </div>
+                  <div class="col-4">
+                    <input type="number" id="laptopInput" class="form-control" min="0" max="12" value="0">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mobile -->
+              <div class="mb-4">
+                <label class="form-label fw-bold">📱 Mobile (hrs/day)</label>
+                <div class="row align-items-center">
+                  <div class="col-8">
+                    <input type="range" id="mobileRange" class="form-range" min="0" max="24" value="0">
+                  </div>
+                  <div class="col-4">
+                    <input type="number" id="mobileInput" class="form-control" min="0" max="24" value="0">
+                  </div>
+                </div>
+              </div>
+
+              <!-- TV -->
+              <div class="mb-4">
+                <label class="form-label fw-bold">📺 TV (hrs/day)</label>
+                <div class="row align-items-center">
+                  <div class="col-8">
+                    <input type="range" id="tvRange" class="form-range" min="0" max="12" value="0">
+                  </div>
+                  <div class="col-4">
+                    <input type="number" id="tvInput" class="form-control" min="0" max="12" value="0">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Air Conditioner -->
+              <div class="mb-4">
+                <label class="form-label fw-bold">❄️ Air Conditioner (hrs/day)</label>
+                <div class="row align-items-center">
+                  <div class="col-8">
+                    <input type="range" id="acRange" class="form-range" min="0" max="12" value="0">
+                  </div>
+                  <div class="col-4">
+                    <input type="number" id="acInput" class="form-control" min="0" max="12" value="0">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Refrigerator -->
+              <div class="mb-4">
+                <label class="form-label fw-bold">🧊 Refrigerator (hrs/day)</label>
+                <div class="row align-items-center">
+                  <div class="col-8">
+                    <input type="range" id="fridgeRange" class="form-range" min="0" max="24" value="0">
+                  </div>
+                  <div class="col-4">
+                    <input type="number" id="fridgeInput" class="form-control" min="0" max="24" value="0">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Washing Machine -->
+              <div class="mb-4">
+                <label class="form-label fw-bold">🧺 Washing Machine (hrs/day)</label>
+                <div class="row align-items-center">
+                  <div class="col-8">
+                    <input type="range" id="wmRange" class="form-range" min="0" max="4" value="0">
+                  </div>
+                  <div class="col-4">
+                    <input type="number" id="wmInput" class="form-control" min="0" max="4" value="0">
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 mt-3">Calculate</button>
+
+              <!-- Scroll Reminder -->
+              <div id="scrollReminder" class="alert alert-warning text-center mt-3 d-none">
+                ⬇️ Please scroll down
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Goal Setting -->
+        <div class="card shadow-lg border-0 mt-4">
+          <div class="card-body">
+            <h5 class="text-success">🎯 Set Daily Goal</h5>
+            <input type="number" id="goalInput" class="form-control" placeholder="Enter goal in kg CO₂">
+            <button id="saveGoal" class="btn btn-outline-success w-100 mt-2">Save Goal</button>
+            <div id="goalStatus" class="mt-2 fw-bold"></div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="card shadow-lg border-0 mt-4">
+          <div class="card-body">
+            <h5 class="text-warning">🏆 Achievements</h5>
+            <ul id="badges" class="list-unstyled"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Results -->
+      <div class="col-lg-7">
+        <div class="card shadow-lg border-0 mb-4">
+          <div class="card-body">
+            <h4 class="text-success">📊 Results</h4>
+            <div id="result" class="alert alert-info d-none"></div>
+            <canvas id="chart"></canvas>
+            <div id="progressBars" class="mt-4 d-none">
+              <h6>Contribution Breakdown</h6>
+              <div class="progress my-2"><div id="laptopBar" class="progress-bar bg-primary">0%</div></div>
+              <div class="progress my-2"><div id="mobileBar" class="progress-bar bg-success">0%</div></div>
+              <div class="progress my-2"><div id="tvBar" class="progress-bar bg-danger">0%</div></div>
+              <div class="progress my-2"><div id="acBar" class="progress-bar bg-info">0%</div></div>
+              <div class="progress my-2"><div id="fridgeBar" class="progress-bar bg-warning">0%</div></div>
+              <div class="progress my-2"><div id="wmBar" class="progress-bar bg-secondary">0%</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Tracker -->
+        <div class="card shadow-lg border-0 mb-4">
+          <div class="card-body">
+            <h5 class="text-primary">📅 Weekly Tracker</h5>
+            <canvas id="weeklyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Eco Tip -->
+        <div class="card shadow-lg border-0 mb-4">
+          <div class="card-body">
+            <h5 class="text-info">💡 Daily Eco Tip</h5>
+            <p id="ecoTip"></p>
+          </div>
+        </div>
+
+        <!-- Export & Share -->
+        <div class="d-flex gap-2">
+          <button id="downloadCSV" class="btn btn-outline-secondary">⬇️ Export CSV</button>
+          <button id="downloadPDF" class="btn btn-outline-secondary">📄 Export PDF</button>
+          <button id="shareBtn" class="btn btn-outline-primary">🔗 Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+    <!-- Social Media Section -->
+<section class="contact py-5 bg-dark text-white text-center" id="connect">
+  <div class="container">
+    <h2 class="mb-4">🌐 Connect With Devoloper</h2>
+    <p class="mb-4">Follow me on social media platforms</p>
+    <div class="d-flex justify-content-center gap-4">
+      <a href="https://www.facebook.com/share/1R7NKkjLqj/" target="_blank" class="social-link">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <a href="https://x.com/OggyFF1647582?t=RB0a-nV7KKQjG9JLLw9gBg&s=09" target="_blank" class="social-link">
+        <i class="bi bi-twitter"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/shyamasiah-bhattacharjee-3b5403246?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-link">
+        <i class="bi bi-linkedin"></i>
+      </a>
+      <a href="https://github.com/shyamasish09" target="_blank" class="social-link">
+        <i class="bi bi-github"></i>
+      </a>
+      <a href="https://www.instagram.com/_snapdragons.com_?igsh=aXFsYWxndWpvbXRo" target="_blank" class="social-link">
+        <i class="bi bi-instagram"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
